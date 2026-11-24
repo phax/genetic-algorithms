@@ -16,10 +16,10 @@
  */
 package com.helger.genetic.continuation;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
-import com.helger.commons.annotation.OverrideOnDemand;
+import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.genetic.model.IPopulation;
 
 /**
@@ -58,12 +58,12 @@ public abstract class AbstractContinuation implements IContinuation
    *         <code>false</code> if it should stop immediately
    */
   @OverrideOnDemand
-  protected boolean internalShouldContinue (@SuppressWarnings ("unused") @Nonnull final IPopulation aPopulation)
+  protected boolean internalShouldContinue (@SuppressWarnings ("unused") @NonNull final IPopulation aPopulation)
   {
     return true;
   }
 
-  public final boolean shouldContinue (@Nonnull final IPopulation aPopulation)
+  public final boolean shouldContinue (@NonNull final IPopulation aPopulation)
   {
     if (!internalShouldContinue (aPopulation))
       return false;

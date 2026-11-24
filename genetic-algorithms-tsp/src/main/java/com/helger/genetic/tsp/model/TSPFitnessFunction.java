@@ -16,10 +16,10 @@
  */
 package com.helger.genetic.tsp.model;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.ValueEnforcer;
+import com.helger.annotation.Nonnegative;
+import com.helger.base.enforce.ValueEnforcer;
 import com.helger.genetic.model.IFitnessFunction;
 import com.helger.genetic.model.chromosome.IChromosome;
 import com.helger.matrix.Matrix;
@@ -30,7 +30,7 @@ public final class TSPFitnessFunction implements IFitnessFunction
   private final int m_nCities;
   private final double m_dWorstCaseDistance;
 
-  public TSPFitnessFunction (@Nonnull final Matrix aDistances)
+  public TSPFitnessFunction (@NonNull final Matrix aDistances)
   {
     this (aDistances, 1.0);
   }
@@ -46,7 +46,7 @@ public final class TSPFitnessFunction implements IFitnessFunction
    *        edge cases it may be possible that the 110% is worse than the worst
    *        case and so the scaling factor 1.1 must be passed instead.
    */
-  public TSPFitnessFunction (@Nonnull final Matrix aDistances, @Nonnegative final double dScalingFactor)
+  public TSPFitnessFunction (@NonNull final Matrix aDistances, @Nonnegative final double dScalingFactor)
   {
     ValueEnforcer.notNull (aDistances, "Distances");
     ValueEnforcer.isTrue (aDistances.isSymmetrical (), "Matrix must be symmetrical!");
@@ -65,12 +65,12 @@ public final class TSPFitnessFunction implements IFitnessFunction
     m_dWorstCaseDistance = dMax * (m_nCities + 1) * dScalingFactor;
   }
 
-  public double getDistance (@Nonnull final IChromosome aChromosome)
+  public double getDistance (@NonNull final IChromosome aChromosome)
   {
     return getDistance (aChromosome.getGeneIntArray ());
   }
 
-  public double getDistance (@Nonnull final int [] aGenes)
+  public double getDistance (final int @NonNull [] aGenes)
   {
     double ret = 0;
     for (int i = 1; i < m_nCities; ++i)
@@ -94,7 +94,7 @@ public final class TSPFitnessFunction implements IFitnessFunction
     return m_dWorstCaseDistance - dDistance;
   }
 
-  public double getFitness (@Nonnull final IChromosome aChromosome)
+  public double getFitness (@NonNull final IChromosome aChromosome)
   {
     final double dDistance = getDistance (aChromosome);
     return getFitness (dDistance);

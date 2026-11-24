@@ -16,7 +16,7 @@
  */
 package com.helger.genetic.decisionmaker;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 /**
  * Do it never.
@@ -30,7 +30,7 @@ public final class DecisionMakerNever implements IDecisionMaker
   private DecisionMakerNever ()
   {}
 
-  @Nonnull
+  @NonNull
   public static DecisionMakerNever getInstance ()
   {
     return s_aInstance;

@@ -18,10 +18,10 @@ package com.helger.genetic.utils.random;
 
 import java.io.Serializable;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.annotation.Nonempty;
+import com.helger.annotation.Nonempty;
+import com.helger.annotation.Nonnegative;
 
 /**
  * Random generator interface.
@@ -55,7 +55,6 @@ public interface IRandomGenerator extends Serializable
    *        The maximum value (exclusive) to be created
    * @return The int array, in value ascending order. Never <code>null</code>.
    */
-  @Nonnull
   @Nonempty
-  int [] getMultipleUniqueIntsInRange (@Nonnegative int nCount, @Nonnegative int nMaxValueExcl);
+  int @NonNull [] getMultipleUniqueIntsInRange (@Nonnegative int nCount, @Nonnegative int nMaxValueExcl);
 }

@@ -19,11 +19,11 @@ package com.helger.genetic.crossover;
 import java.util.Arrays;
 import java.util.BitSet;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.ValueEnforcer;
-import com.helger.commons.annotation.ReturnsMutableObject;
+import com.helger.annotation.Nonnegative;
+import com.helger.annotation.style.ReturnsMutableObject;
+import com.helger.base.enforce.ValueEnforcer;
 import com.helger.genetic.model.chromosome.IChromosome;
 
 /**
@@ -37,7 +37,7 @@ class CCW
   private final int [] m_aNewGenes;
   private final BitSet m_aUsedNewValues;
 
-  public CCW (@Nonnull final IChromosome aChromosome)
+  public CCW (@NonNull final IChromosome aChromosome)
   {
     ValueEnforcer.notNull (aChromosome, "Chromosome");
 
@@ -47,9 +47,8 @@ class CCW
     m_aUsedNewValues = new BitSet (m_aOldGenes.length);
   }
 
-  @Nonnull
   @ReturnsMutableObject ("Design")
-  public final int [] getAllOldGenes ()
+  public final int @NonNull [] getAllOldGenes ()
   {
     // ESCA-JAVA0259:
     return m_aOldGenes;
@@ -84,9 +83,8 @@ class CCW
     return m_aUsedNewValues.cardinality ();
   }
 
-  @Nonnull
   @ReturnsMutableObject ("Design")
-  public final int [] getAllNewGenes ()
+  public final int @NonNull [] getAllNewGenes ()
   {
     return m_aNewGenes;
   }

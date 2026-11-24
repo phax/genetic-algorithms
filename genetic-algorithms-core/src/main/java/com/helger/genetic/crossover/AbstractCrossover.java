@@ -16,13 +16,13 @@
  */
 package com.helger.genetic.crossover;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.ValueEnforcer;
-import com.helger.commons.annotation.Nonempty;
-import com.helger.commons.collection.impl.CommonsArrayList;
-import com.helger.commons.collection.impl.ICommonsList;
+import com.helger.annotation.Nonempty;
+import com.helger.annotation.Nonnegative;
+import com.helger.base.enforce.ValueEnforcer;
+import com.helger.collection.commons.CommonsArrayList;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.decisionmaker.IDecisionMaker;
 import com.helger.genetic.model.chromosome.IChromosome;
 
@@ -39,7 +39,7 @@ public abstract class AbstractCrossover implements ICrossover
   private int m_nExecutionCount = 0;
 
   public AbstractCrossover (@Nonnegative final int nCrossoverChromosomeCount,
-                            @Nonnull final IDecisionMaker aDescisionMaker)
+                            @NonNull final IDecisionMaker aDescisionMaker)
   {
     if (nCrossoverChromosomeCount < 2)
       throw new IllegalArgumentException ("At least 2 chromosomes are required for a crossover (" +
@@ -55,13 +55,13 @@ public abstract class AbstractCrossover implements ICrossover
     return m_nCrossoverChromosomeCount;
   }
 
-  @Nonnull
+  @NonNull
   public final IDecisionMaker getDecisionMaker ()
   {
     return m_aDescisionMaker;
   }
 
-  public final void setDecisionMaker (@Nonnull final IDecisionMaker aDecisionMaker)
+  public final void setDecisionMaker (@NonNull final IDecisionMaker aDecisionMaker)
   {
     ValueEnforcer.notNull (aDecisionMaker, "DecisionMaker");
     m_aDescisionMaker = aDecisionMaker;
@@ -88,13 +88,13 @@ public abstract class AbstractCrossover implements ICrossover
    * @return The modified chromosomes. The array must have the same length as
    *         the input array!
    */
-  @Nonnull
+  @NonNull
   @Nonempty
-  public abstract IChromosome [] executeCrossover (@Nonnull @Nonempty final IChromosome [] aChromosomes);
+  public abstract IChromosome [] executeCrossover (@NonNull @Nonempty final IChromosome [] aChromosomes);
 
-  @Nonnull
+  @NonNull
   @Nonempty
-  public final ICommonsList <IChromosome> crossover (@Nonnull final ICommonsList <IChromosome> aChromosomes)
+  public final ICommonsList <IChromosome> crossover (@NonNull final ICommonsList <IChromosome> aChromosomes)
   {
     m_nTryCount++;
     if (!m_aDescisionMaker.shouldDoIt ())

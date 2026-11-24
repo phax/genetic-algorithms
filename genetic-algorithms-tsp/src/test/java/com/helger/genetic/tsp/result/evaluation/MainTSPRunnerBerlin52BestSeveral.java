@@ -24,12 +24,10 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 
-import com.helger.commons.CGlobal;
-import com.helger.commons.collection.impl.CommonsArrayList;
-import com.helger.commons.collection.impl.ICommonsList;
-import com.helger.commons.debug.GlobalDebug;
-import com.helger.commons.io.file.FileHelper;
-import com.helger.commons.io.resource.ClassPathResource;
+import com.helger.base.CGlobal;
+import com.helger.base.debug.GlobalDebug;
+import com.helger.collection.commons.CommonsArrayList;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.continuation.ContinuationKnownOptimum;
 import com.helger.genetic.continuation.ContinuationTimeBased;
 import com.helger.genetic.continuation.ContinuationTotalGeneration;
@@ -51,6 +49,8 @@ import com.helger.genetic.tsp.mutation.TSPMutationGreedyBeginning;
 import com.helger.genetic.tsp.populationcreator.TSPPopulationCreatorRandom;
 import com.helger.genetic.utils.random.RandomGenerator;
 import com.helger.genetic.utils.random.RandomGeneratorRandom;
+import com.helger.io.file.FileHelper;
+import com.helger.io.resource.ClassPathResource;
 import com.helger.matrix.Matrix;
 import com.helger.poi.excel.EExcelVersion;
 

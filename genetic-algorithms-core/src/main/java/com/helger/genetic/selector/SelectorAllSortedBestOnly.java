@@ -16,10 +16,10 @@
  */
 package com.helger.genetic.selector;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.collection.impl.CommonsArrayList;
-import com.helger.commons.collection.impl.ICommonsList;
+import com.helger.collection.commons.CommonsArrayList;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.model.chromosome.IChromosome;
 
 /**
@@ -33,12 +33,12 @@ import com.helger.genetic.model.chromosome.IChromosome;
  */
 public class SelectorAllSortedBestOnly extends AbstractSelector
 {
-  @Nonnull
-  public ICommonsList <IChromosome> selectSurvivingChromosomes (@Nonnull final ICommonsList <IChromosome> aChromosomes)
+  @NonNull
+  public ICommonsList <IChromosome> selectSurvivingChromosomes (@NonNull final ICommonsList <IChromosome> aChromosomes)
   {
     // Sort all chromosomes by descending fitness
     final IChromosome aFittestChromosome = aChromosomes.getSortedInline (IChromosome.comparatorFitness ().reversed ())
-                                                       .getFirst ();
+                                                       .getFirstOrNull ();
 
     final int nChromosomes = aChromosomes.size ();
     final ICommonsList <IChromosome> ret = new CommonsArrayList <> ();

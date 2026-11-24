@@ -16,9 +16,8 @@
  */
 package com.helger.genetic.tsp.eventhandler;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -45,7 +44,7 @@ public class TSPEventHandlerLogging extends EventHandlerCollecting
   }
 
   @Override
-  protected void internalOnNewFittestChromosome (@Nonnull final IChromosome aCurrentFittest)
+  protected void internalOnNewFittestChromosome (@NonNull final IChromosome aCurrentFittest)
   {
     final long nElaspedMS = System.currentTimeMillis () - m_nStartTime;
     final double dWorstCase = ((TSPFitnessFunction) aCurrentFittest.getFitnessFunction ()).getWorstCaseDistance ();
@@ -59,7 +58,7 @@ public class TSPEventHandlerLogging extends EventHandlerCollecting
   }
 
   @Override
-  protected void internalOnNewPopulation (@Nonnull final IPopulation aPopulation)
+  protected void internalOnNewPopulation (@NonNull final IPopulation aPopulation)
   {
     if ((aPopulation.getGeneration () % 1000000) == 0)
     {

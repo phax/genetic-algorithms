@@ -18,11 +18,11 @@ package com.helger.genetic.tsp.mutation;
 
 import java.util.BitSet;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.annotation.Nonempty;
-import com.helger.commons.collection.impl.ICommonsList;
-import com.helger.commons.math.MathHelper;
+import com.helger.annotation.Nonempty;
+import com.helger.base.numeric.MathHelper;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.decisionmaker.IDecisionMaker;
 import com.helger.genetic.model.chromosome.Chromosome;
 import com.helger.genetic.model.chromosome.IChromosome;
@@ -41,7 +41,7 @@ public class TSPMutationGreedy extends AbstractMutation
 {
   private final Matrix m_aDistanceMatrix;
 
-  public TSPMutationGreedy (@Nonnull final IDecisionMaker aDescisionMaker, @Nonnull final Matrix aDistanceMatrix)
+  public TSPMutationGreedy (@NonNull final IDecisionMaker aDescisionMaker, @NonNull final Matrix aDistanceMatrix)
   {
     super (aDescisionMaker);
     if (aDistanceMatrix == null)
@@ -49,9 +49,8 @@ public class TSPMutationGreedy extends AbstractMutation
     m_aDistanceMatrix = aDistanceMatrix;
   }
 
-  @Nonnull
   @Nonempty
-  public static int [] getGreedyOrder (@Nonnull final Matrix aDistanceMatrix)
+  public static int @NonNull [] getGreedyOrder (@NonNull final Matrix aDistanceMatrix)
   {
     final double [] [] aDistances = aDistanceMatrix.internalGetArray ();
     final int nCities = aDistanceMatrix.getColumnDimension ();
@@ -85,8 +84,8 @@ public class TSPMutationGreedy extends AbstractMutation
   }
 
   @Override
-  @Nonnull
-  public IChromosome executeMutation (@Nonnull final IChromosome aChromosome)
+  @NonNull
+  public IChromosome executeMutation (@NonNull final IChromosome aChromosome)
   {
     final int nGenes = aChromosome.getGeneCount ();
     if (nGenes < 4)

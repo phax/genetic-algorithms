@@ -16,12 +16,12 @@
  */
 package com.helger.genetic.crossover;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.annotation.Nonempty;
-import com.helger.commons.annotation.OverrideOnDemand;
-import com.helger.commons.annotation.UnsupportedOperation;
-import com.helger.commons.annotation.VisibleForTesting;
+import com.helger.annotation.Nonempty;
+import com.helger.annotation.style.OverrideOnDemand;
+import com.helger.annotation.style.UnsupportedOperation;
+import com.helger.annotation.style.VisibleForTesting;
 import com.helger.genetic.decisionmaker.IDecisionMaker;
 import com.helger.genetic.model.chromosome.Chromosome;
 import com.helger.genetic.model.chromosome.IChromosome;
@@ -55,7 +55,7 @@ import com.helger.genetic.utils.random.RandomGenerator;
  */
 public class CrossoverOnePointInt extends AbstractCrossover
 {
-  public CrossoverOnePointInt (@Nonnull final IDecisionMaker aDescisionMaker)
+  public CrossoverOnePointInt (@NonNull final IDecisionMaker aDescisionMaker)
   {
     super (2, aDescisionMaker);
   }
@@ -77,7 +77,7 @@ public class CrossoverOnePointInt extends AbstractCrossover
 
   @Override
   @UnsupportedOperation
-  public IChromosome [] executeCrossover (@Nonnull @Nonempty final IChromosome [] aChromosomes)
+  public IChromosome [] executeCrossover (@NonNull @Nonempty final IChromosome [] aChromosomes)
   {
     final int nGenes = aChromosomes[0].getGeneCount ();
     final int nCrossoverIndex = getCrossoverIndex (nGenes);

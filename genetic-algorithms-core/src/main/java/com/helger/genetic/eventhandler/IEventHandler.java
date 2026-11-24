@@ -18,10 +18,10 @@ package com.helger.genetic.eventhandler;
 
 import java.io.Serializable;
 
-import javax.annotation.CheckForSigned;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.CheckForSigned;
 import com.helger.genetic.model.IPopulation;
 import com.helger.genetic.model.chromosome.IChromosome;
 
@@ -39,7 +39,7 @@ public interface IEventHandler extends Serializable
    * @param aPopulation
    *        The new population. Never <code>null</code>.
    */
-  void onNewPopulation (@Nonnull IPopulation aPopulation);
+  void onNewPopulation (@NonNull IPopulation aPopulation);
 
   /**
    * @return The last population known so far. May be <code>null</code> if none
@@ -61,7 +61,7 @@ public interface IEventHandler extends Serializable
    * @param aCurrentFittest
    *        The currently fittest chromosome. Never <code>null</code>.
    */
-  void onNewFittestChromosome (@Nonnull IChromosome aCurrentFittest);
+  void onNewFittestChromosome (@NonNull IChromosome aCurrentFittest);
 
   /**
    * @return The current fittest chromosome or <code>null</code> if no such

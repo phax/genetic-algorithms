@@ -20,17 +20,17 @@ import java.awt.geom.Point2D;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.CGlobal;
-import com.helger.commons.collection.impl.CommonsArrayList;
-import com.helger.commons.collection.impl.CommonsHashMap;
-import com.helger.commons.collection.impl.ICommonsList;
-import com.helger.commons.collection.impl.ICommonsMap;
-import com.helger.commons.io.resource.IReadableResource;
-import com.helger.commons.io.stream.StreamHelper;
-import com.helger.commons.regex.RegExHelper;
-import com.helger.commons.string.StringParser;
+import com.helger.base.CGlobal;
+import com.helger.base.string.StringParser;
+import com.helger.cache.regex.RegExHelper;
+import com.helger.collection.commons.CommonsArrayList;
+import com.helger.collection.commons.CommonsHashMap;
+import com.helger.collection.commons.ICommonsList;
+import com.helger.collection.commons.ICommonsMap;
+import com.helger.io.resource.IReadableResource;
+import com.helger.io.stream.StreamHelperExt;
 import com.helger.matrix.Matrix;
 
 public abstract class AbstractFileBasedTSPRunner
@@ -40,11 +40,11 @@ public abstract class AbstractFileBasedTSPRunner
     return bRoundDistances ? (int) (dOrigValue + 0.5) : dOrigValue;
   }
 
-  @Nonnull
-  public static Matrix readTSPFromFile (@Nonnull final IReadableResource aRes, final boolean bRoundDistances)
+  @NonNull
+  public static Matrix readTSPFromFile (@NonNull final IReadableResource aRes, final boolean bRoundDistances)
   {
     // Read the file content
-    final ICommonsList <String> aLines = StreamHelper.readStreamLines (aRes, StandardCharsets.ISO_8859_1);
+    final ICommonsList <String> aLines = StreamHelperExt.readStreamLines (aRes, StandardCharsets.ISO_8859_1);
 
     // Read all params
     final ICommonsMap <String, String> aParams = new CommonsHashMap <> ();

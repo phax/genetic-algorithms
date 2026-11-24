@@ -19,11 +19,11 @@ package com.helger.genetic.utils.random;
 import java.util.BitSet;
 import java.util.Random;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.ValueEnforcer;
-import com.helger.commons.annotation.Nonempty;
+import com.helger.annotation.Nonempty;
+import com.helger.annotation.Nonnegative;
+import com.helger.base.enforce.ValueEnforcer;
 
 /**
  * Implementation of {@link IRandomGenerator} based on {@link java.util.Random}
@@ -34,7 +34,7 @@ public class RandomGeneratorRandom implements IRandomGenerator
 {
   private final Random m_aRandom;
 
-  public RandomGeneratorRandom (@Nonnull final Random aRandom)
+  public RandomGeneratorRandom (@NonNull final Random aRandom)
   {
     ValueEnforcer.notNull (aRandom, "Random");
     m_aRandom = aRandom;
@@ -52,9 +52,8 @@ public class RandomGeneratorRandom implements IRandomGenerator
     return m_aRandom.nextInt (nMaxValueExcl);
   }
 
-  @Nonnull
   @Nonempty
-  public int [] getMultipleUniqueIntsInRange (@Nonnegative final int nCount, @Nonnegative final int nMaxValueExcl)
+  public int @NonNull [] getMultipleUniqueIntsInRange (@Nonnegative final int nCount, @Nonnegative final int nMaxValueExcl)
   {
     ValueEnforcer.isTrue (nCount >= 2, "Must create at least 2 values!");
     ValueEnforcer.isTrue (nMaxValueExcl >= nCount, () -> "Must create at least " + nCount + " different value!");

@@ -22,8 +22,8 @@ import static org.junit.Assert.assertNotNull;
 
 import org.junit.Test;
 
-import com.helger.commons.collection.CollectionHelper;
-import com.helger.commons.collection.impl.ICommonsList;
+import com.helger.collection.commons.CommonsArrayList;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.decisionmaker.DecisionMakerAlways;
 import com.helger.genetic.model.MockFitnessFunction;
 import com.helger.genetic.model.chromosome.Chromosome;
@@ -42,7 +42,7 @@ public final class CrossoverCycleTest
     final CrossoverCycle aCrossover = new CrossoverCycle (DecisionMakerAlways.getInstance ());
     final IChromosome c1 = Chromosome.createGenesInt (new MockFitnessFunction (), null, 0, 1, 2, 3, 4, 5, 6, 7);
     final IChromosome c2 = Chromosome.createGenesInt (new MockFitnessFunction (), null, 7, 4, 1, 0, 2, 5, 3, 6);
-    final ICommonsList <IChromosome> ret = aCrossover.crossover (CollectionHelper.newList (c1, c2));
+    final ICommonsList <IChromosome> ret = aCrossover.crossover (new CommonsArrayList <> (c1, c2));
     assertNotNull (ret);
     assertEquals (2, ret.size ());
     final int [] aNew0 = new int [] { 0, 4, 1, 3, 2, 5, 6, 7 };

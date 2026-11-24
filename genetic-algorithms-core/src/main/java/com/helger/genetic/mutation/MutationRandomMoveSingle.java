@@ -16,9 +16,9 @@
  */
 package com.helger.genetic.mutation;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.collection.impl.ICommonsList;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.decisionmaker.IDecisionMaker;
 import com.helger.genetic.model.chromosome.Chromosome;
 import com.helger.genetic.model.chromosome.IChromosome;
@@ -46,14 +46,14 @@ import com.helger.genetic.utils.random.RandomGenerator;
  */
 public class MutationRandomMoveSingle extends AbstractMutation
 {
-  public MutationRandomMoveSingle (@Nonnull final IDecisionMaker aDescisionMaker)
+  public MutationRandomMoveSingle (@NonNull final IDecisionMaker aDescisionMaker)
   {
     super (aDescisionMaker);
   }
 
   @Override
-  @Nonnull
-  public IChromosome executeMutation (@Nonnull final IChromosome aChromosome)
+  @NonNull
+  public IChromosome executeMutation (@NonNull final IChromosome aChromosome)
   {
     final int nGenes = aChromosome.getGeneCount ();
     if (nGenes < 2)

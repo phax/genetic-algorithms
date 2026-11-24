@@ -18,8 +18,7 @@ package com.helger.genetic.tsp;
 
 import java.util.Random;
 
-import com.helger.commons.debug.GlobalDebug;
-import com.helger.commons.io.resource.ClassPathResource;
+import com.helger.base.debug.GlobalDebug;
 import com.helger.genetic.continuation.ContinuationKnownOptimum;
 import com.helger.genetic.continuation.IContinuation;
 import com.helger.genetic.crossover.CrossoverCycle;
@@ -37,6 +36,7 @@ import com.helger.genetic.tsp.model.TSPFitnessFunction;
 import com.helger.genetic.tsp.populationcreator.TSPPopulationCreatorRandom;
 import com.helger.genetic.utils.random.RandomGenerator;
 import com.helger.genetic.utils.random.RandomGeneratorRandom;
+import com.helger.io.resource.ClassPathResource;
 import com.helger.matrix.Matrix;
 
 public final class MainTSPRunnerBerlin52Playground extends AbstractFileBasedTSPRunner

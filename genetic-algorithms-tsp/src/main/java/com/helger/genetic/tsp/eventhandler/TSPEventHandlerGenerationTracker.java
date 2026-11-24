@@ -16,7 +16,7 @@
  */
 package com.helger.genetic.tsp.eventhandler;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 import com.helger.genetic.eventhandler.EventHandlerCollecting;
 import com.helger.genetic.model.IPopulation;
@@ -32,7 +32,7 @@ public class TSPEventHandlerGenerationTracker extends EventHandlerCollecting
   private final TIntList m_aDistanceListPerPopulation;
   private final TIntList m_aDistanceListBest;
 
-  public TSPEventHandlerGenerationTracker (@Nonnull final TSPFitnessFunction ff)
+  public TSPEventHandlerGenerationTracker (@NonNull final TSPFitnessFunction ff)
   {
     m_aFF = ff;
     m_aDistanceListPerPopulation = new TIntArrayList ();
@@ -40,7 +40,7 @@ public class TSPEventHandlerGenerationTracker extends EventHandlerCollecting
   }
 
   @Override
-  protected void internalOnNewPopulation (@Nonnull final IPopulation aPopulation)
+  protected void internalOnNewPopulation (@NonNull final IPopulation aPopulation)
   {
     final IChromosome aFittest = aPopulation.getFittestChromosome ();
     final int nDistance = (int) m_aFF.getDistance (aFittest);
@@ -57,13 +57,13 @@ public class TSPEventHandlerGenerationTracker extends EventHandlerCollecting
     }
   }
 
-  @Nonnull
+  @NonNull
   public TIntList getDistanceListPerPopulation ()
   {
     return m_aDistanceListPerPopulation;
   }
 
-  @Nonnull
+  @NonNull
   public TIntList getDistanceListBest ()
   {
     return m_aDistanceListBest;

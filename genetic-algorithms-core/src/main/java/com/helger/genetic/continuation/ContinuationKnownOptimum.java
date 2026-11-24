@@ -16,14 +16,13 @@
  */
 package com.helger.genetic.continuation;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.helger.commons.ValueEnforcer;
+import com.helger.annotation.Nonnegative;
+import com.helger.base.enforce.ValueEnforcer;
 import com.helger.genetic.eventhandler.IEventHandler;
 import com.helger.genetic.model.IPopulation;
 
@@ -40,13 +39,13 @@ public class ContinuationKnownOptimum extends AbstractContinuation
   private final IEventHandler m_aEventHandler;
 
   public ContinuationKnownOptimum (@Nonnegative final double dOptimumFitness,
-                                   @Nonnull final IEventHandler aEventHandler)
+                                   @NonNull final IEventHandler aEventHandler)
   {
     this (dOptimumFitness, aEventHandler, (IContinuation) null);
   }
 
   public ContinuationKnownOptimum (@Nonnegative final double dOptimumFitness,
-                                   @Nonnull final IEventHandler aEventHandler,
+                                   @NonNull final IEventHandler aEventHandler,
                                    @Nullable final IContinuation aNestedGACallback)
   {
     super (aNestedGACallback);
@@ -56,7 +55,7 @@ public class ContinuationKnownOptimum extends AbstractContinuation
   }
 
   @Override
-  protected boolean internalShouldContinue (@Nonnull final IPopulation aPopulation)
+  protected boolean internalShouldContinue (@NonNull final IPopulation aPopulation)
   {
     final double dKnownBestFitness = m_aEventHandler.getFittestChromosome ().getFitness ();
     final int nCmp = Double.compare (dKnownBestFitness, m_dOptimumFitness);

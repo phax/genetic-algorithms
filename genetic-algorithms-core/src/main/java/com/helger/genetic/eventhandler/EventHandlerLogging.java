@@ -18,13 +18,12 @@ package com.helger.genetic.eventhandler;
 
 import java.util.Arrays;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.helger.commons.datetime.PDTFactory;
+import com.helger.datetime.helper.PDTFactory;
 import com.helger.genetic.model.chromosome.IChromosome;
 
 /**
@@ -47,7 +46,7 @@ public class EventHandlerLogging extends EventHandlerCollecting
   }
 
   @Override
-  protected void internalOnNewFittestChromosome (@Nonnull final IChromosome aCurrentFittest)
+  protected void internalOnNewFittestChromosome (@NonNull final IChromosome aCurrentFittest)
   {
     LOGGER.info (PDTFactory.getCurrentLocalDateTime ().toString () +
                  ": New fittest [" +

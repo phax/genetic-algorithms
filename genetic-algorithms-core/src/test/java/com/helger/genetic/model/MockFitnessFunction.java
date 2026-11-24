@@ -16,13 +16,13 @@
  */
 package com.helger.genetic.model;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 import com.helger.genetic.model.chromosome.IChromosome;
 
 public final class MockFitnessFunction implements IFitnessFunction
 {
-  public double getFitness (@Nonnull final IChromosome aChromosome)
+  public double getFitness (@NonNull final IChromosome aChromosome)
   {
     return 0.5;
   }

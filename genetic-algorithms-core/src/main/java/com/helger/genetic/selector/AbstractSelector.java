@@ -16,7 +16,7 @@
  */
 package com.helger.genetic.selector;
 
-import com.helger.commons.string.ToStringGenerator;
+import com.helger.base.tostring.ToStringGenerator;
 
 /**
  * Abstract implementation of {@link ISelector}.

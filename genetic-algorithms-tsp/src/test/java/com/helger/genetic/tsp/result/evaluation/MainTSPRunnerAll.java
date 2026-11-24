@@ -22,17 +22,14 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Random;
 
-import javax.annotation.Nonnull;
-
 import org.apache.poi.ss.usermodel.Font;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.CGlobal;
-import com.helger.commons.collection.impl.CommonsLinkedHashMap;
-import com.helger.commons.collection.impl.ICommonsMap;
-import com.helger.commons.datetime.PDTFactory;
-import com.helger.commons.io.file.FilenameHelper;
-import com.helger.commons.io.resource.ClassPathResource;
-import com.helger.commons.timing.StopWatch;
+import com.helger.base.CGlobal;
+import com.helger.base.timing.StopWatch;
+import com.helger.collection.commons.CommonsLinkedHashMap;
+import com.helger.collection.commons.ICommonsMap;
+import com.helger.datetime.helper.PDTFactory;
 import com.helger.genetic.continuation.ContinuationKnownOptimum;
 import com.helger.genetic.continuation.ContinuationTimeBased;
 import com.helger.genetic.continuation.IContinuation;
@@ -62,6 +59,8 @@ import com.helger.genetic.tsp.mutation.TSPMutationGreedyBeginning;
 import com.helger.genetic.tsp.populationcreator.TSPPopulationCreatorRandom;
 import com.helger.genetic.utils.random.RandomGenerator;
 import com.helger.genetic.utils.random.RandomGeneratorRandom;
+import com.helger.io.file.FilenameHelper;
+import com.helger.io.resource.ClassPathResource;
 import com.helger.matrix.Matrix;
 import com.helger.poi.excel.EExcelVersion;
 import com.helger.poi.excel.WorkbookCreationHelper;
@@ -154,7 +153,7 @@ public final class MainTSPRunnerAll extends AbstractFileBasedTSPRunner
     TSPLIST.put ("tsp/vm1748.tsp", Integer.valueOf (336556));
   }
 
-  private static void _runTSP (@Nonnull final String sFilename,
+  private static void _runTSP (@NonNull final String sFilename,
                                final int nOptimumDistance,
                                final WorkbookCreationHelper aWCH,
                                final boolean bUseMaxPopulationSize,

@@ -16,9 +16,8 @@
  */
 package com.helger.genetic.decisionmaker;
 
-import javax.annotation.Nonnegative;
-
-import com.helger.commons.ValueEnforcer;
+import com.helger.annotation.Nonnegative;
+import com.helger.base.enforce.ValueEnforcer;
 
 /**
  * Do it every n of m calls (modulo).

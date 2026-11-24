@@ -16,10 +16,10 @@
  */
 package com.helger.genetic.tsp.mutation;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.ValueEnforcer;
-import com.helger.commons.collection.impl.ICommonsList;
+import com.helger.base.enforce.ValueEnforcer;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.decisionmaker.DecisionMakerAlways;
 import com.helger.genetic.eventhandler.IEventHandler;
 import com.helger.genetic.model.chromosome.IChromosome;
@@ -39,9 +39,9 @@ public class TSPMutationGreedyBeginning extends AbstractMutation
   private final AbstractMutation m_aLast;
   private boolean m_bGreedyMode = true;
 
-  public TSPMutationGreedyBeginning (@Nonnull final Matrix aDistanceMatrix,
-                                     @Nonnull final IEventHandler aEventHandler,
-                                     @Nonnull final AbstractMutation aMutation)
+  public TSPMutationGreedyBeginning (@NonNull final Matrix aDistanceMatrix,
+                                     @NonNull final IEventHandler aEventHandler,
+                                     @NonNull final AbstractMutation aMutation)
   {
     super (DecisionMakerAlways.getInstance ());
     ValueEnforcer.notNull (aDistanceMatrix, "DistanceMatrix");
@@ -54,15 +54,15 @@ public class TSPMutationGreedyBeginning extends AbstractMutation
   }
 
   @Override
-  @Nonnull
-  public IChromosome executeMutation (@Nonnull final IChromosome aChromosome)
+  @NonNull
+  public IChromosome executeMutation (@NonNull final IChromosome aChromosome)
   {
     return m_bGreedyMode ? m_aFirst.executeMutation (aChromosome) : m_aLast.executeMutation (aChromosome);
   }
 
   @Override
-  @Nonnull
-  public ICommonsList <IChromosome> mutate (@Nonnull final ICommonsList <IChromosome> aChromosomes)
+  @NonNull
+  public ICommonsList <IChromosome> mutate (@NonNull final ICommonsList <IChromosome> aChromosomes)
   {
     if (m_bGreedyMode && m_aEventHandler.getLastGeneration () >= 15)
     {

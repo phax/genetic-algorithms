@@ -18,13 +18,13 @@ package com.helger.genetic.model;
 
 import java.io.Serializable;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.annotation.ReturnsMutableCopy;
-import com.helger.commons.annotation.ReturnsMutableObject;
-import com.helger.commons.collection.impl.ICommonsIterable;
-import com.helger.commons.collection.impl.ICommonsList;
+import com.helger.annotation.Nonnegative;
+import com.helger.annotation.style.ReturnsMutableCopy;
+import com.helger.annotation.style.ReturnsMutableObject;
+import com.helger.collection.commons.ICommonsIterable;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.model.chromosome.IChromosome;
 
 /**
@@ -43,21 +43,21 @@ public interface IPopulation extends Serializable
   @Nonnegative
   int getChromosomeCount ();
 
-  @Nonnull
+  @NonNull
   IChromosome getChromosome (@Nonnegative int nIndex);
 
-  @Nonnull
+  @NonNull
   @ReturnsMutableObject
   ICommonsIterable <IChromosome> getChromosomes ();
 
-  @Nonnull
+  @NonNull
   @ReturnsMutableObject
   ICommonsList <IChromosome> getAllChromosomes ();
 
-  @Nonnull
+  @NonNull
   @ReturnsMutableCopy
   IChromosome [] getChromosomeArray ();
 
-  @Nonnull
+  @NonNull
   IChromosome getFittestChromosome ();
 }

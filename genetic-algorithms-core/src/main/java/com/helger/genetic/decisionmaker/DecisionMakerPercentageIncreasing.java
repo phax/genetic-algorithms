@@ -16,10 +16,9 @@
  */
 package com.helger.genetic.decisionmaker;
 
-import javax.annotation.Nonnegative;
-
-import com.helger.commons.ValueEnforcer;
-import com.helger.commons.annotation.OverrideOnDemand;
+import com.helger.annotation.Nonnegative;
+import com.helger.annotation.style.OverrideOnDemand;
+import com.helger.base.enforce.ValueEnforcer;
 
 /**
  * A percentage based decision maker with increasing percentages.

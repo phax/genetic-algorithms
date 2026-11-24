@@ -16,18 +16,18 @@
  */
 package com.helger.genetic.model.chromosome;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
-import com.helger.commons.annotation.Nonempty;
-import com.helger.commons.annotation.ReturnsMutableCopy;
-import com.helger.commons.collection.CollectionHelper;
-import com.helger.commons.collection.impl.CommonsArrayList;
-import com.helger.commons.collection.impl.ICommonsList;
-import com.helger.commons.equals.EqualsHelper;
-import com.helger.commons.hashcode.HashCodeGenerator;
-import com.helger.commons.string.ToStringGenerator;
+import com.helger.annotation.Nonempty;
+import com.helger.annotation.Nonnegative;
+import com.helger.annotation.style.ReturnsMutableCopy;
+import com.helger.base.equals.EqualsHelper;
+import com.helger.base.hashcode.HashCodeGenerator;
+import com.helger.base.tostring.ToStringGenerator;
+import com.helger.collection.CollectionHelper;
+import com.helger.collection.commons.CommonsArrayList;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.model.IFitnessFunction;
 import com.helger.genetic.model.gene.GeneDouble;
 import com.helger.genetic.model.gene.GeneInt;
@@ -47,27 +47,27 @@ public class Chromosome implements IChromosome
   private final int m_nGeneCount;
   private Double m_aFitness;
 
-  public Chromosome (@Nonnull final IChromosome aChromsome, @Nonnull @Nonempty final IGene... aGenes)
+  public Chromosome (@NonNull final IChromosome aChromsome, @NonNull @Nonempty final IGene... aGenes)
   {
     this (aChromsome.getFitnessFunction (), aChromsome.getValidator (), aGenes);
   }
 
-  public Chromosome (@Nonnull final IFitnessFunction aFitnessFunction,
+  public Chromosome (@NonNull final IFitnessFunction aFitnessFunction,
                      @Nullable final IChromsomeValidator aChromsomeValidator,
-                     @Nonnull @Nonempty final IGene... aGenes)
+                     @NonNull @Nonempty final IGene... aGenes)
   {
     this (aFitnessFunction, aChromsomeValidator, new CommonsArrayList <> (aGenes));
   }
 
-  public Chromosome (@Nonnull final IChromosome aChromsome,
-                     @Nonnull @Nonempty final ICommonsList <? extends IGene> aGenes)
+  public Chromosome (@NonNull final IChromosome aChromsome,
+                     @NonNull @Nonempty final ICommonsList <? extends IGene> aGenes)
   {
     this (aChromsome.getFitnessFunction (), aChromsome.getValidator (), aGenes);
   }
 
-  public Chromosome (@Nonnull final IFitnessFunction aFitnessFunction,
+  public Chromosome (@NonNull final IFitnessFunction aFitnessFunction,
                      @Nullable final IChromsomeValidator aChromsomeValidator,
-                     @Nonnull @Nonempty final ICommonsList <? extends IGene> aGenes)
+                     @NonNull @Nonempty final ICommonsList <? extends IGene> aGenes)
   {
     if (aFitnessFunction == null)
       throw new NullPointerException ("fitnessFunction");
@@ -85,29 +85,28 @@ public class Chromosome implements IChromosome
     return m_nGeneCount;
   }
 
-  @Nonnull
+  @NonNull
   public IGene getGene (@Nonnegative final int nIndex)
   {
     return m_aGenes.get (nIndex);
   }
 
-  @Nonnull
+  @NonNull
   @ReturnsMutableCopy
   public ICommonsList <IGene> getAllGenes ()
   {
     return new CommonsArrayList <> (m_aGenes);
   }
 
-  @Nonnull
+  @NonNull
   @ReturnsMutableCopy
   public IGene [] getGeneArray ()
   {
     return m_aGenes.toArray (new IGene [m_nGeneCount]);
   }
 
-  @Nonnull
   @ReturnsMutableCopy
-  public int [] getGeneIntArray ()
+  public int @NonNull [] getGeneIntArray ()
   {
     final int nGenes = m_nGeneCount;
     final IGene [] aGenes = m_aGenes.toArray (new IGene [nGenes]);
@@ -117,9 +116,8 @@ public class Chromosome implements IChromosome
     return ret;
   }
 
-  @Nonnull
   @ReturnsMutableCopy
-  public double [] getGeneDoubleArray ()
+  public double @NonNull [] getGeneDoubleArray ()
   {
     final int nGenes = m_nGeneCount;
     final IGene [] aGenes = m_aGenes.toArray (new IGene [nGenes]);
@@ -129,13 +127,13 @@ public class Chromosome implements IChromosome
     return ret;
   }
 
-  @Nonnull
+  @NonNull
   public IFitnessFunction getFitnessFunction ()
   {
     return m_aFitnessFunction;
   }
 
-  @Nonnull
+  @NonNull
   public Double getFitnessObj ()
   {
     // Lazy calculation with caching
@@ -149,7 +147,7 @@ public class Chromosome implements IChromosome
     return getFitnessObj ().doubleValue ();
   }
 
-  public boolean isFitterThan (@Nonnull final IChromosome aChromosome)
+  public boolean isFitterThan (@NonNull final IChromosome aChromosome)
   {
     return getFitnessObj ().compareTo (aChromosome.getFitnessObj ()) > 0;
   }
@@ -190,17 +188,17 @@ public class Chromosome implements IChromosome
     return new ToStringGenerator (this).append ("genes", m_aGenes).append ("fitness", m_aFitness).getToString ();
   }
 
-  @Nonnull
-  public static Chromosome createGenesInt (@Nonnull final IChromosome aChromosome,
-                                           @Nonnull @Nonempty final int... aGeneValues)
+  @NonNull
+  public static Chromosome createGenesInt (@NonNull final IChromosome aChromosome,
+                                           @Nonempty final int @NonNull... aGeneValues)
   {
     return createGenesInt (aChromosome.getFitnessFunction (), aChromosome.getValidator (), aGeneValues);
   }
 
-  @Nonnull
-  public static Chromosome createGenesInt (@Nonnull final IFitnessFunction aFitnessFunction,
+  @NonNull
+  public static Chromosome createGenesInt (@NonNull final IFitnessFunction aFitnessFunction,
                                            @Nullable final IChromsomeValidator aChromsomeValidator,
-                                           @Nonnull @Nonempty final int... aGeneValues)
+                                           @Nonempty final int @NonNull... aGeneValues)
   {
     final ICommonsList <GeneInt> aGenes = new CommonsArrayList <> (aGeneValues.length);
     for (final int nValue : aGeneValues)
@@ -208,17 +206,17 @@ public class Chromosome implements IChromosome
     return new Chromosome (aFitnessFunction, aChromsomeValidator, aGenes);
   }
 
-  @Nonnull
-  public static Chromosome createGenesDouble (@Nonnull final IChromosome aChromosome,
-                                              @Nonnull @Nonempty final double... aGeneValues)
+  @NonNull
+  public static Chromosome createGenesDouble (@NonNull final IChromosome aChromosome,
+                                              @Nonempty final double @NonNull... aGeneValues)
   {
     return createGenesDouble (aChromosome.getFitnessFunction (), aChromosome.getValidator (), aGeneValues);
   }
 
-  @Nonnull
-  public static Chromosome createGenesDouble (@Nonnull final IFitnessFunction aFitnessFunction,
+  @NonNull
+  public static Chromosome createGenesDouble (@NonNull final IFitnessFunction aFitnessFunction,
                                               @Nullable final IChromsomeValidator aChromsomeValidator,
-                                              @Nonnull @Nonempty final double... aGeneValues)
+                                              @Nonempty final double @NonNull... aGeneValues)
   {
     final ICommonsList <GeneDouble> aGenes = new CommonsArrayList <> (aGeneValues.length);
     for (final double dValue : aGeneValues)

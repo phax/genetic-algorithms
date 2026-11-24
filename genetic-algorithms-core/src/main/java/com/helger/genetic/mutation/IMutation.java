@@ -16,9 +16,9 @@
  */
 package com.helger.genetic.mutation;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.collection.impl.ICommonsList;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.decisionmaker.IDecidingAction;
 import com.helger.genetic.model.chromosome.IChromosome;
 
@@ -37,6 +37,6 @@ public interface IMutation extends IDecidingAction
    *        The population who's chromosomes should be mutated.
    * @return The mutated chromosomes
    */
-  @Nonnull
-  ICommonsList <IChromosome> mutate (@Nonnull ICommonsList <IChromosome> aChromosomes);
+  @NonNull
+  ICommonsList <IChromosome> mutate (@NonNull ICommonsList <IChromosome> aChromosomes);
 }

@@ -22,7 +22,7 @@
   <parent>
     <groupId>com.helger</groupId>
     <artifactId>parent-pom</artifactId>
-    <version>1.10.9</version>
+    <version>3.2.0</version>
   </parent>
   <artifactId>genetic-algorithms-parent-pom</artifactId>
   <version>1.0.0-SNAPSHOT</version>
@@ -64,21 +64,27 @@
   <dependencyManagement>
     <dependencies>
       <dependency>
-        <groupId>com.helger</groupId>
-        <artifactId>ph-commons-parent-pom</artifactId>
-        <version>9.3.6</version>
+        <groupId>com.helger.commons</groupId>
+        <artifactId>ph-commons-bom</artifactId>
+        <version>12.8.0</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
       <dependency>
         <groupId>com.helger</groupId>
         <artifactId>ph-poi</artifactId>
-        <version>5.0.5</version>
+        <version>7.2.0</version>
       </dependency>
       <dependency>
         <groupId>net.sf.trove4j</groupId>
         <artifactId>core</artifactId>
         <version>3.1.0</version>
+      </dependency>
+      <dependency>
+        <groupId>junit</groupId>
+        <artifactId>junit</artifactId>
+        <version>${junit4.version}</version>
+        <scope>test</scope>
       </dependency>
       
       <dependency>

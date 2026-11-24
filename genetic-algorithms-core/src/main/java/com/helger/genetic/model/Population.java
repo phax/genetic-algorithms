@@ -16,15 +16,15 @@
  */
 package com.helger.genetic.model;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.ValueEnforcer;
-import com.helger.commons.annotation.ReturnsMutableCopy;
-import com.helger.commons.annotation.ReturnsMutableObject;
-import com.helger.commons.collection.impl.CommonsArrayList;
-import com.helger.commons.collection.impl.ICommonsIterable;
-import com.helger.commons.collection.impl.ICommonsList;
+import com.helger.annotation.Nonnegative;
+import com.helger.annotation.style.ReturnsMutableCopy;
+import com.helger.annotation.style.ReturnsMutableObject;
+import com.helger.base.enforce.ValueEnforcer;
+import com.helger.collection.commons.CommonsArrayList;
+import com.helger.collection.commons.ICommonsIterable;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.model.chromosome.IChromosome;
 
 /**
@@ -57,13 +57,13 @@ public class Population implements IMutablePopulation
     return m_aChromosomes.size ();
   }
 
-  @Nonnull
+  @NonNull
   public IChromosome getChromosome (@Nonnegative final int nIndex)
   {
     return m_aChromosomes.get (nIndex);
   }
 
-  @Nonnull
+  @NonNull
   @ReturnsMutableObject
   public ICommonsIterable <IChromosome> getChromosomes ()
   {
@@ -71,21 +71,21 @@ public class Population implements IMutablePopulation
     return m_aChromosomes;
   }
 
-  @Nonnull
+  @NonNull
   @ReturnsMutableCopy
   public ICommonsList <IChromosome> getAllChromosomes ()
   {
     return m_aChromosomes.getClone ();
   }
 
-  @Nonnull
+  @NonNull
   @ReturnsMutableCopy
   public IChromosome [] getChromosomeArray ()
   {
     return m_aChromosomes.toArray (new IChromosome [m_aChromosomes.size ()]);
   }
 
-  public void addChromosome (@Nonnull final IChromosome aChromosome)
+  public void addChromosome (@NonNull final IChromosome aChromosome)
   {
     ValueEnforcer.notNull (aChromosome, "Chromosome");
 
@@ -94,7 +94,7 @@ public class Population implements IMutablePopulation
     m_aFittestChromosome = null;
   }
 
-  public void addChromosomes (@Nonnull final Iterable <? extends IChromosome> aChromosomes)
+  public void addChromosomes (@NonNull final Iterable <? extends IChromosome> aChromosomes)
   {
     ValueEnforcer.notNull (aChromosomes, "Chromosomes");
 
@@ -103,7 +103,7 @@ public class Population implements IMutablePopulation
     m_aFittestChromosome = null;
   }
 
-  public void setChromosome (@Nonnegative final int nIndex, @Nonnull final IChromosome aChromosome)
+  public void setChromosome (@Nonnegative final int nIndex, @NonNull final IChromosome aChromosome)
   {
     ValueEnforcer.notNull (aChromosome, "Chromosome");
 
@@ -118,7 +118,7 @@ public class Population implements IMutablePopulation
     m_aFittestChromosome = null;
   }
 
-  @Nonnull
+  @NonNull
   public IChromosome getFittestChromosome ()
   {
     if (m_aFittestChromosome == null)

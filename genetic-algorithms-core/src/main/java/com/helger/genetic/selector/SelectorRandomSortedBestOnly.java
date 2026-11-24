@@ -16,12 +16,12 @@
  */
 package com.helger.genetic.selector;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.ValueEnforcer;
-import com.helger.commons.collection.impl.CommonsArrayList;
-import com.helger.commons.collection.impl.ICommonsList;
+import com.helger.annotation.Nonnegative;
+import com.helger.base.enforce.ValueEnforcer;
+import com.helger.collection.commons.CommonsArrayList;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.model.chromosome.IChromosome;
 import com.helger.genetic.utils.random.RandomGenerator;
 
@@ -51,8 +51,8 @@ public class SelectorRandomSortedBestOnly extends AbstractSelector
     return m_nTournamentSize;
   }
 
-  @Nonnull
-  public ICommonsList <IChromosome> selectSurvivingChromosomes (@Nonnull final ICommonsList <IChromosome> aChromosomes)
+  @NonNull
+  public ICommonsList <IChromosome> selectSurvivingChromosomes (@NonNull final ICommonsList <IChromosome> aChromosomes)
   {
     final int nChromosomes = aChromosomes.size ();
 
@@ -66,7 +66,7 @@ public class SelectorRandomSortedBestOnly extends AbstractSelector
 
     // Sort all chosen chromosomes by descending fitness
     final IChromosome aFittestChromosome = aChosen.getSortedInline (IChromosome.comparatorFitness ().reversed ())
-                                                  .getFirst ();
+                                                  .getFirstOrNull ();
     final ICommonsList <IChromosome> ret = new CommonsArrayList <> (nChromosomes);
     for (int i = 0; i < nChromosomes; ++i)
       ret.add (aFittestChromosome);

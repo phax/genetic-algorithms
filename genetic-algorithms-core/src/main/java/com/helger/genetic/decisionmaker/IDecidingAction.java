@@ -18,8 +18,9 @@ package com.helger.genetic.decisionmaker;
 
 import java.io.Serializable;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
+
+import com.helger.annotation.Nonnegative;
 
 /**
  * Base interface for an action that uses an external decision maker.
@@ -31,7 +32,7 @@ public interface IDecidingAction extends Serializable
   /**
    * @return The underlying decision maker. Never <code>null</code>.
    */
-  @Nonnull
+  @NonNull
   IDecisionMaker getDecisionMaker ();
 
   /**

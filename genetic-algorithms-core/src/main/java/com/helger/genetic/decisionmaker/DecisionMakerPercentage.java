@@ -16,9 +16,8 @@
  */
 package com.helger.genetic.decisionmaker;
 
-import javax.annotation.Nonnegative;
-
-import com.helger.commons.ValueEnforcer;
+import com.helger.annotation.Nonnegative;
+import com.helger.base.enforce.ValueEnforcer;
 
 /**
  * Do it for a certain percentage, based on a random number.

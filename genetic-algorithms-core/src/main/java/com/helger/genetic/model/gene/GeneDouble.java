@@ -16,11 +16,10 @@
  */
 package com.helger.genetic.model.gene;
 
-import javax.annotation.concurrent.Immutable;
-
-import com.helger.commons.equals.EqualsHelper;
-import com.helger.commons.hashcode.HashCodeGenerator;
-import com.helger.commons.string.ToStringGenerator;
+import com.helger.annotation.concurrent.Immutable;
+import com.helger.base.equals.EqualsHelper;
+import com.helger.base.hashcode.HashCodeGenerator;
+import com.helger.base.tostring.ToStringGenerator;
 
 /**
  * Implementation of {@link IGene} based on a double.

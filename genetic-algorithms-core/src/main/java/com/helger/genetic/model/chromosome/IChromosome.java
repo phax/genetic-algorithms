@@ -19,13 +19,13 @@ package com.helger.genetic.model.chromosome;
 import java.io.Serializable;
 import java.util.Comparator;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
-import com.helger.commons.annotation.MustImplementEqualsAndHashcode;
-import com.helger.commons.annotation.ReturnsMutableCopy;
-import com.helger.commons.collection.impl.ICommonsList;
+import com.helger.annotation.Nonnegative;
+import com.helger.annotation.style.MustImplementEqualsAndHashcode;
+import com.helger.annotation.style.ReturnsMutableCopy;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.model.IFitnessFunction;
 import com.helger.genetic.model.gene.IGene;
 
@@ -54,47 +54,45 @@ public interface IChromosome extends Serializable
    * @throws ArrayIndexOutOfBoundsException
    *         in case the index is invalid
    */
-  @Nonnull
+  @NonNull
   IGene getGene (@Nonnegative int nIndex);
 
   /**
    * @return A new list with all contained genes
    */
-  @Nonnull
+  @NonNull
   @ReturnsMutableCopy
   ICommonsList <IGene> getAllGenes ();
 
   /**
    * @return A new array with all contained genes
    */
-  @Nonnull
+  @NonNull
   @ReturnsMutableCopy
   IGene [] getGeneArray ();
 
   /**
    * @return A new array with all contained gene values as int.
    */
-  @Nonnull
   @ReturnsMutableCopy
-  int [] getGeneIntArray ();
+  int @NonNull [] getGeneIntArray ();
 
   /**
    * @return A new array with all contained gene values as double.
    */
-  @Nonnull
   @ReturnsMutableCopy
-  double [] getGeneDoubleArray ();
+  double @NonNull [] getGeneDoubleArray ();
 
   /**
    * @return The fitness function to be used to calculate the fitness.
    */
-  @Nonnull
+  @NonNull
   IFitnessFunction getFitnessFunction ();
 
   /**
    * @return The fitness of this chromosome. The higher, the better.
    */
-  @Nonnull
+  @NonNull
   Double getFitnessObj ();
 
   /**
@@ -108,7 +106,7 @@ public interface IChromosome extends Serializable
    * @return <code>true</code> if this chromosome is fitter than the passed
    *         chromosome
    */
-  boolean isFitterThan (@Nonnull IChromosome aChromosome);
+  boolean isFitterThan (@NonNull IChromosome aChromosome);
 
   /**
    * @return The chromosome validator to be used. May be <code>null</code>.
@@ -122,7 +120,7 @@ public interface IChromosome extends Serializable
    */
   boolean isValid ();
 
-  @Nonnull
+  @NonNull
   static Comparator <IChromosome> comparatorFitness ()
   {
     return Comparator.comparingDouble (IChromosome::getFitness);

@@ -18,7 +18,7 @@ package com.helger.genetic.model.chromosome;
 
 import java.io.Serializable;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 /**
  * Validator interface for {@link IChromosome} objects.
@@ -35,5 +35,5 @@ public interface IChromsomeValidator extends Serializable
    * @return <code>true</code> if the chromosome is valid, <code>false</code> if
    *         not.
    */
-  boolean isValidChromosome (@Nonnull IChromosome aChromosome);
+  boolean isValidChromosome (@NonNull IChromosome aChromosome);
 }

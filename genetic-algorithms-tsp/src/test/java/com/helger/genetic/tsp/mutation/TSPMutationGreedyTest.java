@@ -24,9 +24,9 @@ import org.junit.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.helger.commons.io.resource.ClassPathResource;
-import com.helger.commons.timing.StopWatch;
+import com.helger.base.timing.StopWatch;
 import com.helger.genetic.tsp.AbstractFileBasedTSPRunner;
+import com.helger.io.resource.ClassPathResource;
 import com.helger.matrix.Matrix;
 
 public final class TSPMutationGreedyTest

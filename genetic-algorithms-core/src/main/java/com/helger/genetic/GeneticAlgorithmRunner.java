@@ -18,10 +18,10 @@ package com.helger.genetic;
 
 import java.io.Serializable;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.ValueEnforcer;
-import com.helger.commons.collection.impl.ICommonsList;
+import com.helger.base.enforce.ValueEnforcer;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.continuation.IContinuation;
 import com.helger.genetic.crossover.ICrossover;
 import com.helger.genetic.eventhandler.IEventHandler;
@@ -57,12 +57,12 @@ public class GeneticAlgorithmRunner implements Serializable
   private final ICrossover m_aCrossover;
   private final IMutation m_aMutation;
 
-  public GeneticAlgorithmRunner (@Nonnull final IEventHandler aEventHandler,
-                                 @Nonnull final IContinuation aContinuation,
-                                 @Nonnull final IPopulationCreator aPopulationCreator,
-                                 @Nonnull final ISelector aSelector,
-                                 @Nonnull final ICrossover aCrossover,
-                                 @Nonnull final IMutation aMutation)
+  public GeneticAlgorithmRunner (@NonNull final IEventHandler aEventHandler,
+                                 @NonNull final IContinuation aContinuation,
+                                 @NonNull final IPopulationCreator aPopulationCreator,
+                                 @NonNull final ISelector aSelector,
+                                 @NonNull final ICrossover aCrossover,
+                                 @NonNull final IMutation aMutation)
   {
     ValueEnforcer.notNull (aEventHandler, "EventHandler");
     ValueEnforcer.notNull (aContinuation, "Continuation");
@@ -79,7 +79,7 @@ public class GeneticAlgorithmRunner implements Serializable
     m_aMutation = aMutation;
   }
 
-  @Nonnull
+  @NonNull
   public IChromosome run ()
   {
     // Invoke callback

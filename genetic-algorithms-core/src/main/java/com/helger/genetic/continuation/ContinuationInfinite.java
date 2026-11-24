@@ -16,9 +16,8 @@
  */
 package com.helger.genetic.continuation;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -50,7 +49,7 @@ public class ContinuationInfinite extends AbstractContinuation
   }
 
   @Override
-  protected boolean internalShouldContinue (@Nonnull final IPopulation aPopulation)
+  protected boolean internalShouldContinue (@NonNull final IPopulation aPopulation)
   {
     return true;
   }

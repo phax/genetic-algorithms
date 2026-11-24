@@ -16,10 +16,10 @@
  */
 package com.helger.genetic.selector;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.collection.impl.CommonsArrayList;
-import com.helger.commons.collection.impl.ICommonsList;
+import com.helger.collection.commons.CommonsArrayList;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.model.chromosome.IChromosome;
 import com.helger.genetic.utils.random.RandomGenerator;
 
@@ -37,8 +37,8 @@ public class SelectorTournament extends AbstractSelector
   public SelectorTournament ()
   {}
 
-  @Nonnull
-  public ICommonsList <IChromosome> selectSurvivingChromosomes (@Nonnull final ICommonsList <IChromosome> aChromosomes)
+  @NonNull
+  public ICommonsList <IChromosome> selectSurvivingChromosomes (@NonNull final ICommonsList <IChromosome> aChromosomes)
   {
     aChromosomes.sort (IChromosome.comparatorFitness ());
 

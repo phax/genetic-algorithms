@@ -16,11 +16,11 @@
  */
 package com.helger.genetic.continuation;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
-import com.helger.commons.ValueEnforcer;
+import com.helger.annotation.Nonnegative;
+import com.helger.base.enforce.ValueEnforcer;
 import com.helger.genetic.model.IPopulation;
 
 /**
@@ -51,7 +51,7 @@ public class ContinuationTotalGeneration extends AbstractContinuation
   }
 
   @Override
-  protected boolean internalShouldContinue (@Nonnull final IPopulation aPopulation)
+  protected boolean internalShouldContinue (@NonNull final IPopulation aPopulation)
   {
     return aPopulation.getGeneration () < m_nMaxGenerationCount;
   }

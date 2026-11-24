@@ -16,12 +16,12 @@
  */
 package com.helger.genetic.eventhandler;
 
-import javax.annotation.CheckForSigned;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
-import com.helger.commons.CGlobal;
-import com.helger.commons.annotation.OverrideOnDemand;
+import com.helger.annotation.CheckForSigned;
+import com.helger.annotation.style.OverrideOnDemand;
+import com.helger.base.CGlobal;
 import com.helger.genetic.model.IPopulation;
 import com.helger.genetic.model.chromosome.IChromosome;
 
@@ -52,10 +52,10 @@ public class EventHandlerCollecting implements IEventHandler
    *        The new population
    */
   @OverrideOnDemand
-  protected void internalOnNewPopulation (@SuppressWarnings ("unused") @Nonnull final IPopulation aPopulation)
+  protected void internalOnNewPopulation (@SuppressWarnings ("unused") @NonNull final IPopulation aPopulation)
   {}
 
-  public final void onNewPopulation (@Nonnull final IPopulation aPopulation)
+  public final void onNewPopulation (@NonNull final IPopulation aPopulation)
   {
     m_aLastPopulation = aPopulation;
     internalOnNewPopulation (aPopulation);
@@ -82,10 +82,10 @@ public class EventHandlerCollecting implements IEventHandler
    *        The currently fittest chromosome. Never <code>null</code>.
    */
   @OverrideOnDemand
-  protected void internalOnNewFittestChromosome (@SuppressWarnings ("unused") @Nonnull final IChromosome aCurrentFittest)
+  protected void internalOnNewFittestChromosome (@SuppressWarnings ("unused") @NonNull final IChromosome aCurrentFittest)
   {}
 
-  public final void onNewFittestChromosome (@Nonnull final IChromosome aCurrentFittest)
+  public final void onNewFittestChromosome (@NonNull final IChromosome aCurrentFittest)
   {
     m_aFittestChromosome = aCurrentFittest;
     internalOnNewFittestChromosome (aCurrentFittest);

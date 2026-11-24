@@ -18,14 +18,13 @@ package com.helger.genetic.tsp.model;
 
 import java.util.BitSet;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.concurrent.NotThreadSafe;
-
+import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.helger.commons.ValueEnforcer;
+import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.base.enforce.ValueEnforcer;
 import com.helger.genetic.model.chromosome.IChromosome;
 import com.helger.genetic.model.chromosome.IChromsomeValidator;
 
@@ -44,7 +43,7 @@ public class TSPChromosomeValidator implements IChromsomeValidator
     m_aBits = new BitSet (nCities);
   }
 
-  public boolean isValidChromosome (@Nonnull final IChromosome aChromosome)
+  public boolean isValidChromosome (@NonNull final IChromosome aChromosome)
   {
     m_aBits.clear ();
     for (final int nCity : aChromosome.getGeneIntArray ())

@@ -19,20 +19,18 @@ package com.helger.genetic.tsp;
 import java.text.NumberFormat;
 import java.util.Locale;
 
-import javax.annotation.CheckForSigned;
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-
+import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.helger.commons.CGlobal;
-import com.helger.commons.ValueEnforcer;
-import com.helger.commons.annotation.Nonempty;
-import com.helger.commons.debug.GlobalDebug;
-import com.helger.commons.locale.LocaleCache;
-import com.helger.commons.math.MathHelper;
-import com.helger.commons.timing.StopWatch;
+import com.helger.annotation.CheckForSigned;
+import com.helger.annotation.Nonempty;
+import com.helger.annotation.Nonnegative;
+import com.helger.base.CGlobal;
+import com.helger.base.debug.GlobalDebug;
+import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.numeric.MathHelper;
+import com.helger.base.timing.StopWatch;
 import com.helger.genetic.GeneticAlgorithmRunner;
 import com.helger.genetic.continuation.ContinuationInfinite;
 import com.helger.genetic.continuation.ContinuationKnownOptimum;
@@ -60,6 +58,7 @@ import com.helger.genetic.tsp.model.TSPFitnessFunction;
 import com.helger.genetic.tsp.mutation.TSPMutationGreedy;
 import com.helger.genetic.tsp.populationcreator.TSPPopulationCreatorRandom;
 import com.helger.matrix.Matrix;
+import com.helger.text.locale.LocaleCache;
 
 public class TSPRunner
 {
@@ -78,7 +77,7 @@ public class TSPRunner
    *        A value between 0 and 1
    * @return The percentage string
    */
-  @Nonnull
+  @NonNull
   private static String _asPerc (final double d)
   {
     final NumberFormat aNF = NumberFormat.getPercentInstance (LOCALE);
@@ -86,14 +85,14 @@ public class TSPRunner
     return aNF.format (d);
   }
 
-  public TSPRunner (@Nonnull @Nonempty final String sID)
+  public TSPRunner (@NonNull @Nonempty final String sID)
   {
     ValueEnforcer.notEmpty (sID, "ID");
     m_sID = sID;
   }
 
-  @Nonnull
-  public IChromosome runWithDefaultSettings (@Nonnull final Matrix aDistances,
+  @NonNull
+  public IChromosome runWithDefaultSettings (@NonNull final Matrix aDistances,
                                              @Nonnegative final double dOptimumDistance)
   {
     final int nCities = aDistances.getRowDimension ();
@@ -123,7 +122,7 @@ public class TSPRunner
                                                         eh)
                              {
                                @Override
-                               protected void onCrossoverSelectionAlternation (@SuppressWarnings ("unused") @Nonnull final ISelector aNewCS)
+                               protected void onCrossoverSelectionAlternation (@SuppressWarnings ("unused") @NonNull final ISelector aNewCS)
                                {
                                  if (GlobalDebug.isDebugMode ())
                                    LOGGER.info ("Switching crossover selector to " + aNewCS.getClass ().getName ());
@@ -178,16 +177,16 @@ public class TSPRunner
    *        mutation algorithm
    * @return Best matching {@link IChromosome}
    */
-  @Nonnull
-  public IChromosome run (@Nonnull final Matrix aDistances,
+  @NonNull
+  public IChromosome run (@NonNull final Matrix aDistances,
                           @CheckForSigned final double dOptimumDistance,
-                          @Nonnull final TSPFitnessFunction ff,
-                          @Nonnull final IEventHandler aEventHandler,
-                          @Nonnull final IContinuation aContinuation,
-                          @Nonnull final IPopulationCreator aPopulationCreator,
-                          @Nonnull final ISelector aSelector,
-                          @Nonnull final ICrossover aCrossover,
-                          @Nonnull final IMutation aMutation)
+                          @NonNull final TSPFitnessFunction ff,
+                          @NonNull final IEventHandler aEventHandler,
+                          @NonNull final IContinuation aContinuation,
+                          @NonNull final IPopulationCreator aPopulationCreator,
+                          @NonNull final ISelector aSelector,
+                          @NonNull final ICrossover aCrossover,
+                          @NonNull final IMutation aMutation)
   {
     if (aDistances == null)
       throw new NullPointerException ("distances");

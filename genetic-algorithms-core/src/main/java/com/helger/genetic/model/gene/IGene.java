@@ -18,7 +18,7 @@ package com.helger.genetic.model.gene;
 
 import java.io.Serializable;
 
-import com.helger.commons.annotation.MustImplementEqualsAndHashcode;
+import com.helger.annotation.style.MustImplementEqualsAndHashcode;
 
 /**
  * Base interface for a gene contained in a chromosome.

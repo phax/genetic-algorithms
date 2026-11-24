@@ -16,9 +16,9 @@
  */
 package com.helger.genetic.model;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.Nonnegative;
 import com.helger.genetic.model.chromosome.IChromosome;
 
 /**
@@ -28,11 +28,11 @@ import com.helger.genetic.model.chromosome.IChromosome;
  */
 public interface IMutablePopulation extends IPopulation
 {
-  void addChromosome (@Nonnull IChromosome aChromosome);
+  void addChromosome (@NonNull IChromosome aChromosome);
 
-  void addChromosomes (@Nonnull Iterable <? extends IChromosome> aChromosomes);
+  void addChromosomes (@NonNull Iterable <? extends IChromosome> aChromosomes);
 
-  void setChromosome (@Nonnegative int nIndex, @Nonnull IChromosome aChromosome);
+  void setChromosome (@Nonnegative int nIndex, @NonNull IChromosome aChromosome);
 
   void removeAllChromosomes ();
 }

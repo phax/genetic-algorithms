@@ -22,8 +22,8 @@ import static org.junit.Assert.assertNotNull;
 
 import org.junit.Test;
 
-import com.helger.commons.collection.impl.CommonsArrayList;
-import com.helger.commons.collection.impl.ICommonsList;
+import com.helger.collection.commons.CommonsArrayList;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.decisionmaker.DecisionMakerAlways;
 import com.helger.genetic.model.MockFitnessFunction;
 import com.helger.genetic.model.chromosome.Chromosome;

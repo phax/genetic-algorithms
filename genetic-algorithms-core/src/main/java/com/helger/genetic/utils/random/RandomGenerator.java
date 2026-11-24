@@ -18,11 +18,11 @@ package com.helger.genetic.utils.random;
 
 import java.util.concurrent.ThreadLocalRandom;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.concurrent.NotThreadSafe;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.annotation.Nonempty;
+import com.helger.annotation.Nonempty;
+import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 
 /**
  * The central class for creating random values.
@@ -37,7 +37,7 @@ public final class RandomGenerator
   private RandomGenerator ()
   {}
 
-  public static void setRandomGenerator (@Nonnull final IRandomGenerator aRG)
+  public static void setRandomGenerator (@NonNull final IRandomGenerator aRG)
   {
     if (aRG == null)
       throw new NullPointerException ("randomGenerator");
@@ -75,10 +75,9 @@ public final class RandomGenerator
    *        The maximum value (exclusive) to be created
    * @return The int array, in value ascending order. Never <code>null</code>.
    */
-  @Nonnull
   @Nonempty
-  public static int [] getMultipleUniqueIntsInRange (@Nonnegative final int nCount,
-                                                     @Nonnegative final int nMaxValueExcl)
+  public static int @NonNull [] getMultipleUniqueIntsInRange (@Nonnegative final int nCount,
+                                                              @Nonnegative final int nMaxValueExcl)
   {
     return s_aRG.getMultipleUniqueIntsInRange (nCount, nMaxValueExcl);
   }

@@ -19,7 +19,6 @@ package com.helger.genetic.tsp.result.evaluation;
 import java.io.File;
 import java.util.Random;
 
-import com.helger.commons.io.resource.ClassPathResource;
 import com.helger.genetic.continuation.ContinuationKnownOptimum;
 import com.helger.genetic.continuation.IContinuation;
 import com.helger.genetic.crossover.CrossoverEdgeRecombination;
@@ -39,6 +38,7 @@ import com.helger.genetic.tsp.mutation.TSPMutationGreedyBeginning;
 import com.helger.genetic.tsp.populationcreator.TSPPopulationCreatorRandom;
 import com.helger.genetic.utils.random.RandomGenerator;
 import com.helger.genetic.utils.random.RandomGeneratorRandom;
+import com.helger.io.resource.ClassPathResource;
 import com.helger.matrix.Matrix;
 import com.helger.poi.excel.EExcelVersion;
 import com.helger.poi.excel.WorkbookCreationHelper;

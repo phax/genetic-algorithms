@@ -18,9 +18,9 @@ package com.helger.genetic.crossover;
 
 import java.util.BitSet;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.Nonnegative;
 import com.helger.genetic.model.chromosome.IChromosome;
 
 /**
@@ -34,7 +34,7 @@ final class CCWWithIndex extends CCW
   private final BitSet m_aUsedNewInidices;
   private final int [] m_aOldGenesValueToIndex;
 
-  public CCWWithIndex (@Nonnull final IChromosome aChromosome)
+  public CCWWithIndex (@NonNull final IChromosome aChromosome)
   {
     super (aChromosome);
 

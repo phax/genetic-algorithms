@@ -18,10 +18,10 @@ package com.helger.genetic.crossover;
 
 import java.util.BitSet;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.annotation.Nonempty;
-import com.helger.commons.annotation.UnsupportedOperation;
+import com.helger.annotation.Nonempty;
+import com.helger.annotation.style.UnsupportedOperation;
 import com.helger.genetic.decisionmaker.IDecisionMaker;
 import com.helger.genetic.model.chromosome.Chromosome;
 import com.helger.genetic.model.chromosome.IChromosome;
@@ -75,14 +75,14 @@ import com.helger.genetic.model.chromosome.IChromosome;
  */
 public class CrossoverEdgeRecombination extends AbstractCrossover
 {
-  public CrossoverEdgeRecombination (@Nonnull final IDecisionMaker aDescisionMaker)
+  public CrossoverEdgeRecombination (@NonNull final IDecisionMaker aDescisionMaker)
   {
     super (2, aDescisionMaker);
   }
 
   @Override
   @UnsupportedOperation
-  public IChromosome [] executeCrossover (@Nonnull @Nonempty final IChromosome [] aChromosomes)
+  public IChromosome [] executeCrossover (@NonNull @Nonempty final IChromosome [] aChromosomes)
   {
     final int nGenes = aChromosomes[0].getGeneCount ();
     final int nLastIdx = nGenes - 1;

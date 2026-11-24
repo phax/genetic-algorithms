@@ -18,7 +18,7 @@ package com.helger.genetic.populationcreator;
 
 import java.io.Serializable;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 import com.helger.genetic.model.IMutablePopulation;
 import com.helger.genetic.model.IPopulation;
@@ -33,7 +33,7 @@ public interface IPopulationCreator extends Serializable
   /**
    * @return A new pre-filled population with all chromosomes and generation 0.
    */
-  @Nonnull
+  @NonNull
   IPopulation createInitialPopulation ();
 
   /**
@@ -41,6 +41,6 @@ public interface IPopulationCreator extends Serializable
    *
    * @return A new population without any chromosomes.
    */
-  @Nonnull
+  @NonNull
   IMutablePopulation createEmptyPopulation ();
 }

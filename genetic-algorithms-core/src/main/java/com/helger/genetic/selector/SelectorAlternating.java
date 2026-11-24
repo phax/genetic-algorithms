@@ -16,12 +16,12 @@
  */
 package com.helger.genetic.selector;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.ValueEnforcer;
-import com.helger.commons.annotation.OverrideOnDemand;
-import com.helger.commons.collection.impl.ICommonsList;
+import com.helger.annotation.Nonnegative;
+import com.helger.annotation.style.OverrideOnDemand;
+import com.helger.base.enforce.ValueEnforcer;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.eventhandler.IEventHandler;
 import com.helger.genetic.model.chromosome.IChromosome;
 
@@ -39,10 +39,10 @@ public class SelectorAlternating extends AbstractSelector
   private final int m_nAlternatingGenerationCount;
   private final IEventHandler m_aEventHandler;
 
-  public SelectorAlternating (@Nonnull final ISelector aCS1,
-                              @Nonnull final ISelector aCS2,
+  public SelectorAlternating (@NonNull final ISelector aCS1,
+                              @NonNull final ISelector aCS2,
                               @Nonnegative final int nAlternatingGenerationCount,
-                              @Nonnull final IEventHandler aEventHandler)
+                              @NonNull final IEventHandler aEventHandler)
   {
     super ();
     ValueEnforcer.notNull (aCS1, "CrossoverSelector1");
@@ -63,11 +63,11 @@ public class SelectorAlternating extends AbstractSelector
    *        The new crossover selector to be used. Never <code>null</code>.
    */
   @OverrideOnDemand
-  protected void onCrossoverSelectionAlternation (@Nonnull final ISelector aNewCS)
+  protected void onCrossoverSelectionAlternation (@NonNull final ISelector aNewCS)
   {}
 
-  @Nonnull
-  public ICommonsList <IChromosome> selectSurvivingChromosomes (@Nonnull final ICommonsList <IChromosome> aChromosomes)
+  @NonNull
+  public ICommonsList <IChromosome> selectSurvivingChromosomes (@NonNull final ICommonsList <IChromosome> aChromosomes)
   {
     if ((m_aEventHandler.getLastGeneration () % m_nAlternatingGenerationCount) == 0)
     {

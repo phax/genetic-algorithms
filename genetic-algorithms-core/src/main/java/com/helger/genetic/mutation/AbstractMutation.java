@@ -16,11 +16,11 @@
  */
 package com.helger.genetic.mutation;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.ValueEnforcer;
-import com.helger.commons.collection.impl.ICommonsList;
+import com.helger.annotation.Nonnegative;
+import com.helger.base.enforce.ValueEnforcer;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.decisionmaker.IDecisionMaker;
 import com.helger.genetic.model.chromosome.IChromosome;
 
@@ -35,18 +35,18 @@ public abstract class AbstractMutation implements IMutation
   private int m_nTryCount = 0;
   private int m_nExecutionCount = 0;
 
-  public AbstractMutation (@Nonnull final IDecisionMaker aDecisionMaker)
+  public AbstractMutation (@NonNull final IDecisionMaker aDecisionMaker)
   {
     setDecisionMaker (aDecisionMaker);
   }
 
-  @Nonnull
+  @NonNull
   public final IDecisionMaker getDecisionMaker ()
   {
     return m_aDescisionMaker;
   }
 
-  public final void setDecisionMaker (@Nonnull final IDecisionMaker aDecisionMaker)
+  public final void setDecisionMaker (@NonNull final IDecisionMaker aDecisionMaker)
   {
     ValueEnforcer.notNull (aDecisionMaker, "DecisionMaker");
     m_aDescisionMaker = aDecisionMaker;
@@ -64,11 +64,11 @@ public abstract class AbstractMutation implements IMutation
     return m_nExecutionCount;
   }
 
-  @Nonnull
-  public abstract IChromosome executeMutation (@Nonnull final IChromosome aChromosome);
+  @NonNull
+  public abstract IChromosome executeMutation (@NonNull final IChromosome aChromosome);
 
-  @Nonnull
-  public ICommonsList <IChromosome> mutate (@Nonnull final ICommonsList <IChromosome> aChromosomes)
+  @NonNull
+  public ICommonsList <IChromosome> mutate (@NonNull final ICommonsList <IChromosome> aChromosomes)
   {
     int nIndex = 0;
     for (final IChromosome aChromosome : aChromosomes)

@@ -18,7 +18,7 @@ package com.helger.genetic.continuation;
 
 import java.io.Serializable;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 import com.helger.genetic.model.IPopulation;
 
@@ -41,5 +41,5 @@ public interface IContinuation extends Serializable
    * @return <code>true</code> if the algorithm should continue,
    *         <code>false</code> if it should stop immediately
    */
-  boolean shouldContinue (@Nonnull IPopulation aPopulation);
+  boolean shouldContinue (@NonNull IPopulation aPopulation);
 }

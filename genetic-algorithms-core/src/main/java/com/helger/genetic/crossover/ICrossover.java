@@ -16,10 +16,10 @@
  */
 package com.helger.genetic.crossover;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.collection.impl.ICommonsList;
+import com.helger.annotation.Nonnegative;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.decisionmaker.IDecidingAction;
 import com.helger.genetic.model.chromosome.IChromosome;
 
@@ -44,6 +44,6 @@ public interface ICrossover extends IDecidingAction
    *        The chromosomes in which the crossover should be performed.
    * @return The crossed-over chromosomes
    */
-  @Nonnull
-  ICommonsList <IChromosome> crossover (@Nonnull ICommonsList <IChromosome> aChromosomes);
+  @NonNull
+  ICommonsList <IChromosome> crossover (@NonNull ICommonsList <IChromosome> aChromosomes);
 }

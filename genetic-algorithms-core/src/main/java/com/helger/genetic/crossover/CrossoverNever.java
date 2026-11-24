@@ -16,10 +16,10 @@
  */
 package com.helger.genetic.crossover;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.annotation.Nonempty;
-import com.helger.commons.annotation.UnsupportedOperation;
+import com.helger.annotation.Nonempty;
+import com.helger.annotation.style.UnsupportedOperation;
 import com.helger.genetic.decisionmaker.DecisionMakerNever;
 import com.helger.genetic.model.chromosome.IChromosome;
 
@@ -37,7 +37,7 @@ public final class CrossoverNever extends AbstractCrossover
     super (2, DecisionMakerNever.getInstance ());
   }
 
-  @Nonnull
+  @NonNull
   public static CrossoverNever getInstance ()
   {
     return s_aInstance;
@@ -45,7 +45,7 @@ public final class CrossoverNever extends AbstractCrossover
 
   @Override
   @UnsupportedOperation
-  public IChromosome [] executeCrossover (@Nonnull @Nonempty final IChromosome [] aChromosomes)
+  public IChromosome [] executeCrossover (@NonNull @Nonempty final IChromosome [] aChromosomes)
   {
     throw new UnsupportedOperationException ();
   }

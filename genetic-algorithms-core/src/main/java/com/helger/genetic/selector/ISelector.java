@@ -18,10 +18,10 @@ package com.helger.genetic.selector;
 
 import java.io.Serializable;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.annotation.ReturnsMutableCopy;
-import com.helger.commons.collection.impl.ICommonsList;
+import com.helger.annotation.style.ReturnsMutableCopy;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.genetic.model.chromosome.IChromosome;
 
 /**
@@ -39,7 +39,7 @@ public interface ISelector extends Serializable
    *        last population.
    * @return The surviving chromosomes
    */
-  @Nonnull
+  @NonNull
   @ReturnsMutableCopy
-  ICommonsList <IChromosome> selectSurvivingChromosomes (@Nonnull ICommonsList <IChromosome> aChromosomes);
+  ICommonsList <IChromosome> selectSurvivingChromosomes (@NonNull ICommonsList <IChromosome> aChromosomes);
 }

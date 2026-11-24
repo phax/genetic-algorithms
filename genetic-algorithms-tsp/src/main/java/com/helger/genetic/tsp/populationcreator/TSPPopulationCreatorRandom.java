@@ -18,13 +18,13 @@ package com.helger.genetic.tsp.populationcreator;
 
 import java.math.BigInteger;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
-import com.helger.commons.ValueEnforcer;
-import com.helger.commons.collection.impl.CommonsLinkedHashSet;
-import com.helger.commons.collection.impl.ICommonsOrderedSet;
+import com.helger.annotation.Nonnegative;
+import com.helger.base.enforce.ValueEnforcer;
+import com.helger.collection.commons.CommonsLinkedHashSet;
+import com.helger.collection.commons.ICommonsOrderedSet;
 import com.helger.commons.math.FactorialHelper;
 import com.helger.genetic.model.IFitnessFunction;
 import com.helger.genetic.model.IMutablePopulation;
@@ -44,7 +44,7 @@ public final class TSPPopulationCreatorRandom extends AbstractPopulationCreator
 
   public TSPPopulationCreatorRandom (@Nonnegative final int nCities,
                                      @Nonnegative final int nPopulationSize,
-                                     @Nonnull final IFitnessFunction aFitnessFunction,
+                                     @NonNull final IFitnessFunction aFitnessFunction,
                                      @Nullable final IChromsomeValidator aChromosomeValidator)
   {
     ValueEnforcer.isTrue (nCities >= 2, "too few cities");
@@ -64,7 +64,7 @@ public final class TSPPopulationCreatorRandom extends AbstractPopulationCreator
     m_aChromosomeValidator = aChromosomeValidator;
   }
 
-  private static void _swapRandom (@Nonnull final int [] aCities)
+  private static void _swapRandom (final int @NonNull [] aCities)
   {
     final int [] aIndices = RandomGenerator.getMultipleUniqueIntsInRange (2, aCities.length);
     final int nIndex1 = aIndices[0];
@@ -75,7 +75,7 @@ public final class TSPPopulationCreatorRandom extends AbstractPopulationCreator
     aCities[nIndex2] = nOld;
   }
 
-  @Nonnull
+  @NonNull
   private IChromosome _createRandomChromosome ()
   {
     // Initial linear create
@@ -91,7 +91,7 @@ public final class TSPPopulationCreatorRandom extends AbstractPopulationCreator
     return Chromosome.createGenesInt (m_aFitnessFunction, m_aChromosomeValidator, aCities);
   }
 
-  @Nonnull
+  @NonNull
   public IPopulation createInitialPopulation ()
   {
     final ICommonsOrderedSet <IChromosome> cs = new CommonsLinkedHashSet <> ();

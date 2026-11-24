@@ -18,7 +18,7 @@ package com.helger.genetic.model;
 
 import java.io.Serializable;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 import com.helger.genetic.model.chromosome.IChromosome;
 
@@ -38,5 +38,5 @@ public interface IFitnessFunction extends Serializable
    *        <code>null</code>.
    * @return The fitness value. The higher the better
    */
-  double getFitness (@Nonnull IChromosome aChromosome);
+  double getFitness (@NonNull IChromosome aChromosome);
 }

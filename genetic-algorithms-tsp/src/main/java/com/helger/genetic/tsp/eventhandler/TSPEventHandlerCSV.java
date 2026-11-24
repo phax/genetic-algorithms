@@ -16,10 +16,10 @@
  */
 package com.helger.genetic.tsp.eventhandler;
 
-import javax.annotation.Nonnull;
-import javax.annotation.WillNotClose;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.csv.CSVWriter;
+import com.helger.annotation.WillNotClose;
+import com.helger.csv.CSVWriter;
 import com.helger.genetic.eventhandler.EventHandlerCollecting;
 import com.helger.genetic.model.IPopulation;
 import com.helger.genetic.model.chromosome.IChromosome;
@@ -30,7 +30,7 @@ public class TSPEventHandlerCSV extends EventHandlerCollecting
   private final CSVWriter m_aWriter;
   private final TSPFitnessFunction m_aFF;
 
-  public TSPEventHandlerCSV (@Nonnull @WillNotClose final CSVWriter aWriter, @Nonnull final TSPFitnessFunction ff)
+  public TSPEventHandlerCSV (@NonNull @WillNotClose final CSVWriter aWriter, @NonNull final TSPFitnessFunction ff)
   {
     m_aWriter = aWriter;
     m_aFF = ff;
@@ -38,7 +38,7 @@ public class TSPEventHandlerCSV extends EventHandlerCollecting
   }
 
   @Override
-  protected void internalOnNewPopulation (@Nonnull final IPopulation aPopulation)
+  protected void internalOnNewPopulation (@NonNull final IPopulation aPopulation)
   {
     final IChromosome aFittest = aPopulation.getFittestChromosome ();
     final int nDistance = (int) m_aFF.getDistance (aFittest);

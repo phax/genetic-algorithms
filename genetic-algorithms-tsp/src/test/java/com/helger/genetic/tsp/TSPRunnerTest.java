@@ -19,13 +19,12 @@ package com.helger.genetic.tsp;
 import java.util.Arrays;
 import java.util.List;
 
-import javax.annotation.Nonnull;
-
+import org.jspecify.annotations.NonNull;
 import org.junit.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.helger.commons.collection.CollectionHelper;
+import com.helger.collection.commons.CommonsArrayList;
 import com.helger.genetic.tsp.model.TSPFitnessFunction;
 import com.helger.genetic.tsp.mutation.TSPMutationGreedy;
 import com.helger.graph.IMutableGraph;
@@ -39,10 +38,10 @@ public final class TSPRunnerTest
   private static final Logger LOGGER = LoggerFactory.getLogger (TSPRunnerTest.class);
   private static final String ATTR_COST = "distance";
 
-  @Nonnull
-  private static Matrix _createDistanceMatrix (@Nonnull final IMutableGraph aGraph)
+  @NonNull
+  private static Matrix _createDistanceMatrix (@NonNull final IMutableGraph aGraph)
   {
-    final List <IMutableGraphNode> aNodes = CollectionHelper.newList (aGraph.getAllNodes ().values ());
+    final List <IMutableGraphNode> aNodes = new CommonsArrayList <> (aGraph.getAllNodes ().values ());
     final int nCities = aNodes.size ();
     final Matrix aMatrix = new Matrix (nCities, nCities);
     for (int nRow = 0; nRow < nCities; ++nRow)

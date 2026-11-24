@@ -16,9 +16,9 @@
  */
 package com.helger.genetic.populationcreator;
 
-import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.Nonnegative;
 import com.helger.genetic.model.IMutablePopulation;
 import com.helger.genetic.model.Population;
 
@@ -32,7 +32,7 @@ public abstract class AbstractPopulationCreator implements IPopulationCreator
     return m_nGeneration;
   }
 
-  @Nonnull
+  @NonNull
   public final IMutablePopulation createEmptyPopulation ()
   {
     final Population ret = new Population (m_nGeneration);
